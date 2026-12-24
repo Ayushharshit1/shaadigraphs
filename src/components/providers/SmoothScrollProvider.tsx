@@ -10,8 +10,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isStoryRoute = pathname === "/about";
 
   useEffect(() => {
+    if (isStoryRoute) return;
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -38,11 +41,13 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [isStoryRoute]);
 
   useEffect(() => {
-    ScrollTrigger.refresh();
-  }, [pathname]);
+    if (!isStoryRoute) {
+      ScrollTrigger.refresh();
+    }
+  }, [pathname, isStoryRoute]);
 
   return <>{children}</>;
 }
