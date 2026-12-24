@@ -1,26 +1,184 @@
 @import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cinema-black: #0b0b0b;
+  --charcoal-black: #171717;
+  --warm-ivory: #f8f5ef;
+  --champagne-gold: #c5a46d;
+  --soft-beige: #e8dfd2;
+  --muted-grey: #a6a6a6;
+  --pure-white: #ffffff;
+  --ink-dark: #141311;
+  --ink-muted: #5c574f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cinema: var(--cinema-black);
+  --color-charcoal: var(--charcoal-black);
+  --color-ivory: var(--warm-ivory);
+  --color-gold: var(--champagne-gold);
+  --color-beige: var(--soft-beige);
+  --color-muted: var(--muted-grey);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: var(--font-alex-brush), cursive;
+  --font-hindi: var(--font-laila), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--cinema-black);
+    color: var(--warm-ivory);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--cinema-black);
+    color: var(--warm-ivory);
+    overflow-x: clip;
+    min-height: 100svh;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background-color: rgba(197, 164, 109, 0.35);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--champagne-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-signature {
+  font-family: var(--font-alex-brush), cursive;
+}
+
+.font-devanagari {
+  font-family: var(--font-laila), serif;
+}
+
+/* Fluid editorial display scales */
+.display-hero {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.45rem, 6.2vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.display-section {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 3.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.display-sub {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.2;
+}
+
+/* Safe area padding helpers */
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Editorial underline hover interaction */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Slow cinematic zoom for hero slideshow */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-0.8%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-out forwards;
+}
+
+/* MapLibre clean override */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(11, 11, 11, 0.65) !important;
+  color: rgba(248, 245, 239, 0.72) !important;
+  border-radius: 9999px !important;
+  padding: 2px 8px !important;
+  margin: 8px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--champagne-gold) !important;
+}
+
+/* Custom scrollbar (subtle luxury) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ken-burns {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
