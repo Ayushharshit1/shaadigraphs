@@ -1,0 +1,485 @@
+.story {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  background: #14100d;
+  color: #ffffff;
+  isolation: isolate;
+  --edge: clamp(18px, 3vw, 52px);
+}
+
+.controls {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(16px, env(safe-area-inset-top)) var(--edge) 28px;
+  background: linear-gradient(180deg, rgba(12, 9, 7, 0.72) 0%, transparent 100%);
+  z-index: 30;
+  pointer-events: none;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.controls[data-tone="light"] {
+  background: linear-gradient(180deg, rgba(243, 237, 227, 0.78) 0%, transparent 100%);
+  color: #1f1a16;
+}
+
+.controls a {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.brand {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.controls[data-tone="light"] .brand {
+  color: #1f1a16;
+}
+
+.brand i {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  margin-left: 8px;
+  opacity: 0.85;
+}
+
+.exit {
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: rgba(16, 13, 10, 0.9);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 9999px;
+  padding: 0 18px;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.exit:hover {
+  background: #ca3931;
+  border-color: #ca3931;
+  color: #ffffff;
+}
+
+/* Desktop Left Vertical Scene Rail (Expanded label inline, zero overlap with headlines) */
+.rail {
+  position: fixed;
+  left: var(--edge);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(19, 14, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 6px;
+  pointer-events: auto;
+}
+
+.rail a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.76);
+  transition: background 0.28s ease, color 0.28s ease, padding 0.28s ease;
+  white-space: nowrap;
+}
+
+.rail a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.rail a[aria-current="step"] {
+  background: #faf6ee;
+  color: #1f1a16;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.sceneLabel {
+  display: none;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.rail a[aria-current="step"] .sceneLabel {
+  display: inline;
+}
+
+/* Scenes Base */
+.scene {
+  position: relative;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: flex-end;
+  padding: 110px clamp(24px, 7vw, 110px) clamp(72px, 10vh, 110px) clamp(210px, 19vw, 290px);
+  isolation: isolate;
+  outline: none;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(14, 10, 8, 0.34) 0%, transparent 32%, rgba(10, 7, 5, 0.9) 100%),
+    linear-gradient(90deg, rgba(14, 10, 8, 0.62) 0%, transparent 72%);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  max-width: min(640px, 100%);
+}
+
+.copy small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.copy h1,
+.copy h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  margin: 0.16em 0 0.22em;
+}
+
+.copy h1 {
+  font-size: clamp(3.3rem, 7.2vw, 7.6rem);
+}
+
+.copy h2 {
+  font-size: clamp(2.8rem, 5.6vw, 5.8rem);
+}
+
+.copy p {
+  max-width: 48ch;
+  font-size: clamp(15px, 1.18vw, 19px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  margin-top: 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ctaLink:hover {
+  background: #ca3931;
+  border-color: #ca3931;
+  color: #ffffff;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.32);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.links a:last-child {
+  background: #ca3931;
+  border-color: #ca3931;
+}
+
+.links a:hover {
+  background: #ffffff;
+  color: #191919;
+  border-color: #ffffff;
+}
+
+.nextBtn {
+  position: absolute;
+  bottom: clamp(28px, 6vh, 64px);
+  right: var(--edge);
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(16, 13, 10, 0.65);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.nextBtn:hover {
+  background: #ca3931;
+  border-color: #ca3931;
+  transform: translateY(2px);
+}
+
+/* Scene 02: Warm Ivory Split — Image Right, Quiet Monochrome Editorial Left */
+.scene[data-scene="1"] {
+  background: #f2ece2;
+  color: #1f1a16;
+  align-items: center;
+  padding-right: 52%;
+}
+
+.scene[data-scene="1"] .frame {
+  left: 50%;
+}
+
+.scene[data-scene="1"] .frame::after {
+  background: linear-gradient(90deg, #f2ece2 0%, rgba(242, 236, 226, 0.12) 16%, transparent 38%);
+}
+
+.scene[data-scene="1"] .frame img {
+  filter: grayscale(100%) contrast(1.04);
+}
+
+.scene[data-scene="1"] .copy p {
+  color: #544b43;
+}
+
+/* Scene 03: Mithila Kohbar — Copy anchored cleanly bottom-right to preserve art */
+.scene[data-scene="2"] {
+  justify-content: flex-end;
+  text-align: left;
+  padding-left: clamp(220px, 24vw, 340px);
+}
+
+.scene[data-scene="2"] .frame::after {
+  background:
+    linear-gradient(180deg, rgba(14, 10, 8, 0.28) 0%, transparent 35%, rgba(10, 7, 5, 0.88) 100%),
+    linear-gradient(270deg, rgba(14, 10, 8, 0.72) 0%, transparent 62%);
+}
+
+/* Scene 04: Reversed Split — Matte Framed Bride Left, Text Right */
+.scene[data-scene="3"] {
+  background: #ebe3d6;
+  color: #1f1a16;
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: 53%;
+  padding-right: clamp(28px, 6vw, 90px);
+}
+
+.scene[data-scene="3"] .frame {
+  left: clamp(195px, 16vw, 250px);
+  right: 50%;
+  top: 72px;
+  bottom: 40px;
+  border-radius: 18px;
+}
+
+.scene[data-scene="3"] .frame::after {
+  background: linear-gradient(180deg, transparent 70%, rgba(16, 12, 9, 0.25) 100%);
+}
+
+.scene[data-scene="3"] .copy p {
+  color: #544b43;
+}
+
+.scene[data-scene="3"] .ctaLink {
+  border-color: rgba(31, 26, 22, 0.35);
+  color: #1f1a16;
+}
+
+.scene[data-scene="3"] .ctaLink:hover {
+  color: #ffffff;
+}
+
+/* Scene 05: Out on the Road — Widescreen Cinema Scrim */
+.scene[data-scene="4"] .frame::after {
+  background:
+    linear-gradient(180deg, rgba(12, 10, 8, 0.45) 0%, transparent 25%, rgba(10, 8, 6, 0.9) 100%),
+    linear-gradient(90deg, rgba(12, 10, 8, 0.65) 0%, transparent 65%);
+}
+
+/* Scene 06: Years From Now — Crimson Bridal Archive Close */
+.scene[data-scene="5"] .frame::after {
+  background:
+    linear-gradient(180deg, rgba(16, 9, 8, 0.35) 0%, transparent 28%, rgba(14, 7, 6, 0.92) 100%),
+    linear-gradient(90deg, rgba(16, 9, 8, 0.72) 0%, transparent 68%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-current="true"] .copy {
+    animation: sceneAppear 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scene[data-current="true"] .frame img {
+    animation: sceneZoom 13s ease-out both;
+  }
+  @keyframes sceneAppear {
+    from {
+      opacity: 0.15;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes sceneZoom {
+    from {
+      transform: scale(1.045);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Tablet Portrait & Mobile Layouts */
+@media (max-width: 960px), (max-height: 540px) {
+  .rail {
+    left: 50%;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 9999px;
+  }
+
+  .rail a {
+    padding: 0 11px;
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .rail a[aria-current="step"] .sceneLabel {
+    display: none;
+  }
+
+  .story .scene[data-scene] {
+    background: #14100d;
+    color: #ffffff;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 96px 6vw max(92px, calc(76px + env(safe-area-inset-bottom)));
+  }
+
+  .story .scene[data-scene] .frame {
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .story .scene[data-scene] .frame::after {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 9, 7, 0.36) 0%,
+      rgba(12, 9, 7, 0.08) 38%,
+      rgba(10, 7, 5, 0.9) 100%
+    );
+  }
+
+  .story .scene[data-scene="1"] .frame img {
+    filter: none;
+  }
+
+  .story .scene[data-scene] .copy p {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .story .scene[data-scene="3"] .ctaLink {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+
+  .controls[data-tone="light"] {
+    background: linear-gradient(180deg, rgba(12, 9, 7, 0.72) 0%, transparent 100%);
+    color: #ffffff;
+  }
+
+  .controls[data-tone="light"] .brand {
+    color: #ffffff;
+  }
+
+  .copy h1 {
+    font-size: clamp(2.8rem, 12vw, 4.4rem);
+  }
+
+  .copy h2 {
+    font-size: clamp(2.3rem, 10vw, 3.8rem);
+  }
+
+  .copy small {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .brand i {
+    font-size: 16px;
+  }
+
+  .nextBtn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    scroll-snap-type: none;
+  }
+}
