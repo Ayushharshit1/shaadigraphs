@@ -19,9 +19,11 @@ const FILM_FILTERS = [
 export function FeaturedFilmsSection({
   initialCount = 6,
   showAllLink = true,
+  eagerFirst = false,
 }: {
   initialCount?: number;
   showAllLink?: boolean;
+  eagerFirst?: boolean;
 }) {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
   const [query, setQuery] = useState("");
@@ -139,7 +141,7 @@ export function FeaturedFilmsSection({
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-9">
-            {displayedFilms.map((film) => (
+            {displayedFilms.map((film, idx) => (
               <article
                 key={film.slug}
                 className="group flex flex-col border border-white/10 bg-[#171717]/55 hover:border-[#C5A46D]/50 transition-colors"
@@ -155,7 +157,9 @@ export function FeaturedFilmsSection({
                     src={film.thumbnail}
                     alt={film.title}
                     fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 94vw"
+                    loading={eagerFirst && idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={eagerFirst && idx === 0 ? "high" : undefined}
+                    sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
                     className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/85 via-[#0B0B0B]/15 to-transparent" />

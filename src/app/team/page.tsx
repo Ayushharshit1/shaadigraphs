@@ -32,7 +32,9 @@ export default function TeamPage() {
                 src="/images/drive/1qbC3fhoMglpd7q533wFurkITThm28hSP.jpg"
                 alt="Editorial bridal lighting crafted by the Shaadigraphs team"
                 fill
-                sizes="(min-width: 1024px) 38vw, 94vw"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1440px) 540px, (min-width: 1024px) 38vw, 92vw"
                 className="object-cover object-[50%_25%]"
               />
             </div>

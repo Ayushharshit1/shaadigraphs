@@ -48,7 +48,7 @@ export default function PhotographyPage() {
         </div>
       </div>
 
-      <PhotographyPreviewSection initialLimit={24} showExploreButton={false} />
+      <PhotographyPreviewSection initialLimit={24} showExploreButton={false} eagerFirst />
       <DriveCollectionsExplorer />
       <EnquirySection />
     </>

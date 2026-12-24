@@ -62,13 +62,20 @@ export function AvailabilityCalendar({
       const now = new Date();
       setViewPeriod({ year: now.getFullYear(), month: now.getMonth() });
     });
-    const cbName = `__sgCalCb_${Date.now()}`;
-    const scriptId = "sg-live-calendar-jsonp";
+    const cbName = `__sgCalCb_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const scriptId = `sg-live-calendar-jsonp-${cbName}`;
 
-    const cleanup = () => {
+    const cleanup = (keepNoop = false) => {
       const existing = document.getElementById(scriptId);
       if (existing) existing.remove();
-      delete (window as unknown as Record<string, unknown>)[cbName];
+      const win = window as unknown as Record<string, unknown>;
+      if (keepNoop) {
+        win[cbName] = () => {
+          delete win[cbName];
+        };
+      } else {
+        delete win[cbName];
+      }
     };
 
     (window as unknown as Record<string, unknown>)[cbName] = (res: {
@@ -106,7 +113,7 @@ export function AvailabilityCalendar({
       active = false;
       cancelAnimationFrame(rafId);
       window.clearTimeout(timeout);
-      cleanup();
+      cleanup(true);
     };
   }, []);
 

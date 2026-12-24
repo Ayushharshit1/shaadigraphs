@@ -158,7 +158,7 @@ export function VipClientPortal() {
       return;
     }
 
-    const cbName = `__sgDrivePhotos_${Date.now()}`;
+    const cbName = `__sgDrivePhotos_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     (window as unknown as Record<string, unknown>)[cbName] = (data: {
       photos?: DrivePhotoItem[];
     }) => {
@@ -189,11 +189,15 @@ export function VipClientPortal() {
   // Sync client database via JSONP
   useEffect(() => {
     let active = true;
-    const cbName = `__sgClients_${Date.now()}`;
-    (window as unknown as Record<string, unknown>)[cbName] = (data: {
+    const cbName = `__sgClients_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const win = window as unknown as Record<string, unknown>;
+    win[cbName] = (data: {
       clients?: ClientRecord[];
     }) => {
-      if (!active) return;
+      if (!active) {
+        delete win[cbName];
+        return;
+      }
       const list = data?.clients || [];
       setClients(list);
       setDbLoaded(true);
@@ -211,7 +215,7 @@ export function VipClientPortal() {
           else openClientDashboard(match, false);
         }
       }
-      delete (window as unknown as Record<string, unknown>)[cbName];
+      delete win[cbName];
     };
 
     const script = document.createElement("script");
@@ -223,6 +227,9 @@ export function VipClientPortal() {
 
     return () => {
       active = false;
+      win[cbName] = () => {
+        delete win[cbName];
+      };
     };
   }, [searchParams, openClientDashboard, openOnboard]);
 

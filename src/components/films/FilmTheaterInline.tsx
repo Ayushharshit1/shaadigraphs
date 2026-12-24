@@ -32,8 +32,9 @@ export function FilmTheaterInline({ film }: { film: FilmItem }) {
           src={film.thumbnail}
           alt={film.title}
           fill
-          priority
-          sizes="(min-width: 1280px) 1200px, 95vw"
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1280px) 1168px, 94vw"
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-[#0B0B0B]/40 group-hover:bg-[#0B0B0B]/25 transition-colors" />

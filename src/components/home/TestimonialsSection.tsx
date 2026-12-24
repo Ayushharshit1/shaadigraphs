@@ -6,7 +6,11 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { SITE_CONFIG, TESTIMONIALS } from "@/data/shaadigraphs";
 
-export function TestimonialsSection() {
+export function TestimonialsSection({
+  eagerPortrait = false,
+}: {
+  eagerPortrait?: boolean;
+}) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
@@ -83,7 +87,9 @@ export function TestimonialsSection() {
                     src={current.portrait}
                     alt={`${current.couple} wedding moment`}
                     fill
-                    sizes="(min-width: 1024px) 36vw, 90vw"
+                    loading={eagerPortrait ? "eager" : "lazy"}
+                    fetchPriority={eagerPortrait ? "high" : undefined}
+                    sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 90vw"
                     style={{
                       objectPosition: current.portraitPosition || "50% 25%",
                     }}

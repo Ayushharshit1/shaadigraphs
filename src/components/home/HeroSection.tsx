@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowDown,
@@ -35,6 +35,33 @@ export function HeroSection() {
 
   const currentSlide = HERO_SLIDES[activeIndex];
   const featuredFilm = FILMS[0];
+  const isFirst = activeIndex === 0;
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    src: currentSlide.src,
+    alt: currentSlide.alt,
+    fill: true,
+    sizes: "100vw",
+    quality: 85,
+    loading: "eager",
+    fetchPriority: isFirst ? "high" : "auto",
+    style: { objectPosition: currentSlide.objectPosition },
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet, ...mobileImgProps },
+  } = getImageProps({
+    src: currentSlide.mobileSrc,
+    alt: currentSlide.alt,
+    fill: true,
+    sizes: "100vw",
+    quality: 85,
+    loading: "eager",
+    fetchPriority: isFirst ? "high" : "auto",
+    style: { objectPosition: currentSlide.objectPosition },
+  });
 
   return (
     <section
@@ -52,31 +79,21 @@ export function HeroSection() {
             transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
-            {/* Desktop / Tablet Image */}
-            <div className="hidden sm:block absolute inset-0 animate-ken-burns">
-              <Image
-                src={currentSlide.src}
+            <picture className="absolute inset-0 block w-full h-full animate-ken-burns">
+              {currentSlide.src !== currentSlide.mobileSrc && (
+                <source
+                  media="(min-width: 640px)"
+                  srcSet={desktopSrcSet}
+                  sizes="100vw"
+                />
+              )}
+              <img
+                {...mobileImgProps}
+                srcSet={mobileSrcSet}
                 alt={currentSlide.alt}
-                fill
-                priority={activeIndex === 0}
-                sizes="100vw"
-                style={{ objectPosition: currentSlide.objectPosition }}
-                className="object-cover"
+                className="w-full h-full object-cover"
               />
-            </div>
-
-            {/* Mobile Portrait Image */}
-            <div className="block sm:hidden absolute inset-0 animate-ken-burns">
-              <Image
-                src={currentSlide.mobileSrc}
-                alt={currentSlide.alt}
-                fill
-                priority={activeIndex === 0}
-                sizes="100vw"
-                style={{ objectPosition: currentSlide.objectPosition }}
-                className="object-cover"
-              />
-            </div>
+            </picture>
           </motion.div>
         </AnimatePresence>
 

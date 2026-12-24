@@ -20,7 +20,7 @@ export default function TestimonialsPage() {
         description="Authentic reflections from brides, grooms, and families who trusted Shaadigraphs with their wedding memories."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Testimonials" }]}
       />
-      <TestimonialsSection />
+      <TestimonialsSection eagerPortrait />
       <EnquirySection />
     </>
   );

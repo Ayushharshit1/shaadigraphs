@@ -52,7 +52,7 @@ export function ServicesPreviewSection() {
                   src={srv.image}
                   alt={srv.title}
                   fill
-                  sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 94vw"
+                  sizes="(min-width: 1440px) 430px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
                   style={{ objectPosition: srv.imagePosition || "50% 30%" }}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />

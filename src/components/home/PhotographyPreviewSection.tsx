@@ -13,9 +13,11 @@ import {
 export function PhotographyPreviewSection({
   initialLimit = 9,
   showExploreButton = true,
+  eagerFirst = false,
 }: {
   initialLimit?: number;
   showExploreButton?: boolean;
+  eagerFirst?: boolean;
 }) {
   const categories = useMemo(() => {
     const present = Array.from(new Set(PHOTOS.map((p) => p.category)));
@@ -124,7 +126,9 @@ export function PhotographyPreviewSection({
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 94vw"
+                  loading={eagerFirst && idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={eagerFirst && idx === 0 ? "high" : undefined}
+                  sizes="(min-width: 1440px) 430px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
                   style={{ objectPosition: photo.objectPosition || "50% 30%" }}
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />

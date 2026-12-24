@@ -34,7 +34,9 @@ export default function AboutPage() {
                 src="/images/dsc-1100-raw-emotion.jpg"
                 alt="Emotional Bihar wedding photograph by Shaadigraphs"
                 fill
-                sizes="(min-width: 1024px) 46vw, 94vw"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 92vw"
                 className="object-cover object-[50%_25%]"
               />
             </div>
@@ -74,7 +76,7 @@ export default function AboutPage() {
                 src="/images/mithilathumb.jpg"
                 alt="Traditional Mithila Kohbar wall painting documented by Shaadigraphs"
                 fill
-                sizes="(min-width: 1024px) 46vw, 94vw"
+                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 92vw"
                 className="object-cover"
               />
             </div>

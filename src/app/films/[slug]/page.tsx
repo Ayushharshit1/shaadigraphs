@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function FilmDetailPage({
+async function FilmDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -137,7 +138,7 @@ export default async function FilmDetailPage({
                     src={item.thumbnail}
                     alt={item.title}
                     fill
-                    sizes="(min-width: 768px) 30vw, 94vw"
+                    sizes="(min-width: 1280px) 380px, (min-width: 768px) 30vw, 92vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -155,5 +156,23 @@ export default async function FilmDetailPage({
         </div>
       </div>
     </div>
+  );
+}
+
+export default function FilmDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[100svh] bg-[#0B0B0B] text-[#A6A6A6] pt-36 pb-24 flex items-center justify-center text-sm">
+          Loading wedding film…
+        </div>
+      }
+    >
+      <FilmDetailContent params={params} />
+    </Suspense>
   );
 }

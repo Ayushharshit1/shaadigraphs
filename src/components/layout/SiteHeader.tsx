@@ -234,7 +234,7 @@ export function SiteHeader() {
                 alt="Shaadigraphs — Wedding Photography & Film"
                 width={176}
                 height={46}
-                priority
+                loading="eager"
                 className="h-7 sm:h-10 w-auto object-contain"
               />
             </Link>
@@ -386,7 +386,7 @@ export function SiteHeader() {
                         src={hoveredItem.previewImage}
                         alt={hoveredItem.label}
                         fill
-                        sizes="(min-width: 1024px) 40vw, 100vw"
+                        sizes="(min-width: 1440px) 540px, 40vw"
                         className="object-cover object-center"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/85 via-transparent to-transparent" />

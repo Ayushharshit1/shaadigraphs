@@ -297,7 +297,7 @@ export function DestinationMapSection() {
                           src={dest.thumbnail}
                           alt={dest.couple}
                           fill
-                          sizes="60px"
+                          sizes="56px"
                           className="object-cover"
                         />
                       </div>

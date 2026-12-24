@@ -20,7 +20,7 @@ export function AboutPreviewSection() {
                 src="/images/dsc-1100-raw-emotion.jpg"
                 alt="Unscripted emotional moment during a traditional Bihar wedding"
                 fill
-                sizes="(min-width: 1024px) 38vw, 94vw"
+                sizes="(min-width: 1440px) 540px, (min-width: 1024px) 38vw, 92vw"
                 className="object-cover object-[50%_25%] transition-transform duration-700 hover:scale-[1.03]"
               />
             </div>

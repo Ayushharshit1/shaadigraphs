@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -32,7 +33,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function PhotographyCategoryPage({
+async function PhotographyCategoryContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -65,11 +66,29 @@ export default async function PhotographyCategoryPage({
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All Photography Categories</span>
           </Link>
-          <StoryGalleryClient photos={photos} />
+          <StoryGalleryClient photos={photos} eagerFirst />
         </div>
       </section>
 
       <EnquirySection />
     </>
+  );
+}
+
+export default function PhotographyCategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[100svh] bg-[#0B0B0B] text-[#A6A6A6] pt-36 pb-24 flex items-center justify-center text-sm">
+          Loading photography collection…
+        </div>
+      }
+    >
+      <PhotographyCategoryContent params={params} />
+    </Suspense>
   );
 }

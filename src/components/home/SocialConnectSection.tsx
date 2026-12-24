@@ -71,7 +71,7 @@ export function SocialConnectSection() {
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(min-width: 1024px) 16vw, (min-width: 640px) 32vw, 46vw"
+                sizes="(min-width: 1440px) 210px, (min-width: 1024px) 15vw, (min-width: 640px) 30vw, 46vw"
                 style={{ objectPosition: item.objectPosition || "50% 25%" }}
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />

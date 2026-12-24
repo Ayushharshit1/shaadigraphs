@@ -19,7 +19,7 @@ export default function FilmsPage() {
         description="Every film is crafted around real voices, unspoken glances, and cultural rituals—scored and graded for timeless emotional depth."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Wedding Films" }]}
       />
-      <FeaturedFilmsSection initialCount={12} showAllLink={false} />
+      <FeaturedFilmsSection initialCount={12} showAllLink={false} eagerFirst />
       <EnquirySection />
     </>
   );

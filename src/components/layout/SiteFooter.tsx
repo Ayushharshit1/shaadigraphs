@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   ArrowUp,
@@ -29,7 +30,17 @@ const FOOTER_NAV = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const [year, setYear] = useState(2026);
+
+  const isTextOnlyRoute = [
+    "/enquire",
+    "/portal",
+    "/live",
+    "/faqs",
+    "/contact",
+    "/privacy",
+  ].some((r) => pathname.startsWith(r));
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
@@ -54,7 +65,8 @@ export function SiteFooter() {
             src="/images/dsc-1100-raw-emotion.jpg"
             alt="Emotional Indian wedding moment captured by Shaadigraphs"
             fill
-            sizes="(min-width: 1440px) 1360px, 95vw"
+            loading={isTextOnlyRoute ? "eager" : "lazy"}
+            sizes="(min-width: 1440px) 1360px, 94vw"
             className="object-cover object-[50%_28%] opacity-35"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-[#0B0B0B]/55" />

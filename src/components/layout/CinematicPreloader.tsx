@@ -85,7 +85,7 @@ export function CinematicPreloader() {
               alt="Shaadigraphs"
               width={240}
               height={64}
-              priority
+              loading="eager"
               className="h-12 w-auto sm:h-14 object-contain"
             />
             <p className="text-[11px] uppercase tracking-[0.34em] text-[#C5A46D]">

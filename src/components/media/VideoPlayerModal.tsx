@@ -342,7 +342,8 @@ export function VideoPlayerModal({ film, onClose }: VideoPlayerModalProps) {
                 src={film.thumbnail}
                 alt={film.title}
                 fill
-                sizes="(min-width: 1024px) 1024px, 95vw"
+                loading="eager"
+                sizes="(min-width: 1080px) 1024px, 94vw"
                 className="object-cover opacity-55"
               />
               <div className="relative z-10 text-center px-6 py-4 bg-[#0B0B0B]/80 backdrop-blur-md border border-white/15">

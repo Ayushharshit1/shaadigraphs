@@ -9,7 +9,13 @@ import {
   type LightboxImageItem,
 } from "@/components/media/PhotoLightbox";
 
-export function StoryGalleryClient({ photos }: { photos: PhotoItem[] }) {
+export function StoryGalleryClient({
+  photos,
+  eagerFirst = false,
+}: {
+  photos: PhotoItem[];
+  eagerFirst?: boolean;
+}) {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   const items: LightboxImageItem[] = useMemo(
@@ -46,7 +52,9 @@ export function StoryGalleryClient({ photos }: { photos: PhotoItem[] }) {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 94vw"
+                loading={eagerFirst && idx === 0 ? "eager" : "lazy"}
+                fetchPriority={eagerFirst && idx === 0 ? "high" : undefined}
+                sizes="(min-width: 1440px) 430px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
                 style={{ objectPosition: photo.objectPosition || "50% 30%" }}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />

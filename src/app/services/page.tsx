@@ -41,7 +41,9 @@ export default function ServicesPage() {
                   src={srv.image}
                   alt={srv.title}
                   fill
-                  sizes="(min-width: 1024px) 46vw, 94vw"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : undefined}
+                  sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 92vw"
                   style={{ objectPosition: srv.imagePosition || "50% 30%" }}
                   className="object-cover"
                 />

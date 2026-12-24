@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -33,7 +34,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function StoryDetailPage({
+async function StoryDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -61,7 +62,8 @@ export default async function StoryDetailPage({
           src={story.heroImage}
           alt={story.headline}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           style={{ objectPosition: story.heroObjectPosition || "50% 35%" }}
           className="object-cover"
@@ -176,7 +178,7 @@ export default async function StoryDetailPage({
                     src={rel.heroImage}
                     alt={rel.couple}
                     fill
-                    sizes="(min-width: 768px) 30vw, 94vw"
+                    sizes="(min-width: 1440px) 430px, (min-width: 768px) 30vw, 92vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -195,5 +197,23 @@ export default async function StoryDetailPage({
         </div>
       </section>
     </article>
+  );
+}
+
+export default function StoryDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[100svh] bg-[#0B0B0B] text-[#A6A6A6] pt-36 pb-24 flex items-center justify-center text-sm">
+          Loading wedding story…
+        </div>
+      }
+    >
+      <StoryDetailContent params={params} />
+    </Suspense>
   );
 }

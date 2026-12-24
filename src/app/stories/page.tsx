@@ -40,7 +40,9 @@ export default function StoriesPage() {
                   src={story.heroImage}
                   alt={story.headline}
                   fill
-                  sizes="(min-width: 1024px) 55vw, 94vw"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : undefined}
+                  sizes="(min-width: 1440px) 750px, (min-width: 1024px) 54vw, 92vw"
                   style={{
                     objectPosition: story.heroObjectPosition || "50% 35%",
                   }}
