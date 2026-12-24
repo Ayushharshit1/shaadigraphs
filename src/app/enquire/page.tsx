@@ -43,7 +43,7 @@ export default function EnquirePage({
       />
       <Suspense
         fallback={
-          <div className="bg-[#0B0B0B] py-24 text-center text-sm text-[#A6A6A6]">
+          <div className="bg-[#FAFAFA] py-24 text-center text-sm text-[#737373]">
             Loading availability calendar &amp; enquiry form…
           </div>
         }

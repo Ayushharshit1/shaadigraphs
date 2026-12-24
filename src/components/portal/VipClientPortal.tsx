@@ -490,7 +490,7 @@ export function VipClientPortal() {
     lightboxIdx !== null ? filteredPhotos[lightboxIdx] : null;
 
   return (
-    <section className="flex-1 bg-[#0B0B0B] text-[#F8F5EF] pt-28 sm:pt-36 pb-24 px-5 sm:px-8">
+    <section className="flex-1 bg-[#FAFAFA] text-[#F8F5EF] pt-8 sm:pt-12 pb-20 px-4 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1280px]">
         {/* WELCOME */}
         {view === "welcome" && (

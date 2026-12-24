@@ -57,14 +57,14 @@ async function StoryDetailContent({
   return (
     <article className="bg-[#0B0B0B] text-[#F8F5EF]">
       {/* Full-Width Hero Photograph */}
-      <section className="relative min-h-[75svh] flex flex-col justify-end pt-28 pb-12 sm:pb-16 overflow-hidden">
+      <section className="relative min-h-[68svh] flex flex-col justify-end pt-10 pb-12 sm:pb-16 overflow-hidden">
         <Image
           src={story.heroImage}
           alt={story.headline}
           fill
           loading="eager"
           fetchPriority="high"
-          sizes="100vw"
+          sizes="(min-width: 1024px) calc(100vw - 196px), 100vw"
           style={{ objectPosition: story.heroObjectPosition || "50% 35%" }}
           className="object-cover"
         />
@@ -208,7 +208,7 @@ export default function StoryDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100svh] bg-[#0B0B0B] text-[#A6A6A6] pt-36 pb-24 flex items-center justify-center text-sm">
+        <div className="min-h-[80svh] bg-[#FAFAFA] text-[#737373] py-24 flex items-center justify-center text-sm">
           Loading wedding story…
         </div>
       }

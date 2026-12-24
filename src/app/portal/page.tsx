@@ -13,7 +13,7 @@ export default function PortalPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex-1 bg-[#0B0B0B] text-[#A6A6A6] flex items-center justify-center py-36 text-sm">
+        <div className="flex-1 bg-[#FAFAFA] text-[#737373] flex items-center justify-center py-24 text-sm">
           Initializing VIP Client Portal…
         </div>
       }

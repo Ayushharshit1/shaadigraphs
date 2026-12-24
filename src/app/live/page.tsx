@@ -24,10 +24,10 @@ export default function LiveGalleryPage() {
         ]}
       />
 
-      <section className="bg-[#0B0B0B] text-[#F8F5EF] py-10 border-b border-white/10">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-sm text-[#E8DFD2]">
-            <Camera className="w-4 h-4 text-[#C5A46D]" />
+      <section className="bg-[#FAFAFA] text-[#191919] py-8 border-b border-black/10">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-sm text-[#404040]">
+            <Camera className="w-4 h-4 text-[#CA3931]" />
             <span>
               Looking for a private couple or guest gallery with album
               selection?
@@ -35,7 +35,7 @@ export default function LiveGalleryPage() {
           </div>
           <Link
             href="/portal"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#C5A46D] text-[#0B0B0B] text-xs font-semibold uppercase tracking-[0.18em]"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#CA3931] hover:bg-[#B22E27] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>Open VIP Guest Portal</span>

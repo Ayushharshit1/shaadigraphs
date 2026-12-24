@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { StudioSidebar } from "@/components/layout/StudioSidebar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CinematicPreloader } from "@/components/layout/CinematicPreloader";
@@ -44,7 +45,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0B0B0B",
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
@@ -115,20 +116,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} ${alexBrush.variable} ${laila.variable} antialiased`}
     >
-      <body className="min-h-[100svh] flex flex-col bg-[#0B0B0B] text-[#F8F5EF] font-ui selection:bg-[#C5A46D]/30 selection:text-white">
+      <body className="min-h-[100svh] flex flex-col bg-black text-[#191919] font-ui selection:bg-[#CA3931]/20 selection:text-[#191919]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#C5A46D] focus:text-[#0B0B0B] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:tracking-widest focus:uppercase"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#CA3931] focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:tracking-widest focus:uppercase focus:rounded-full"
         >
           Skip to content
         </a>
         <CinematicPreloader />
         <SmoothScrollProvider>
+          <StudioSidebar />
           <SiteHeader />
-          <main id="main-content" className="flex-1 flex flex-col">
-            {children}
-          </main>
-          <SiteFooter />
+          <div className="lg:pl-[178px] xl:pl-[186px] lg:pt-[18px] lg:pr-[18px] lg:pb-[18px] pt-[62px] sm:pt-[68px] bg-black min-h-[100svh] flex-1 flex flex-col">
+            <div className="studio-canvas flex-1 flex flex-col bg-[#FAFAFA] text-[#191919] rounded-t-[18px] sm:rounded-t-[20px] lg:rounded-[20px] overflow-x-clip">
+              <main id="main-content" className="flex-1 flex flex-col">
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
+          </div>
         </SmoothScrollProvider>
       </body>
     </html>

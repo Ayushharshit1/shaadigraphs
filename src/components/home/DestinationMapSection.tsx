@@ -78,13 +78,10 @@ export function DestinationMapSection() {
         });
 
         tileTimeout = window.setTimeout(() => {
-          if (!cancelled) {
-            setMapFailed(true);
-          }
+          if (!cancelled) setMapFailed(true);
         }, 3000);
 
         map.on("error", () => {
-          // Keep graceful stylized map visible if tiles fail offline
           if (!cancelled && !mapReady) setMapFailed(true);
         });
 
@@ -93,11 +90,11 @@ export function DestinationMapSection() {
           btn.type = "button";
           btn.setAttribute("aria-label", `Select destination ${dest.city}`);
           btn.className =
-            "w-9 h-9 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-transform duration-300 cursor-pointer shadow-lg border border-white/80 focus:outline-none focus:ring-2 focus:ring-[#C5A46D]";
+            "w-9 h-9 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-transform duration-300 cursor-pointer shadow-lg border-2 border-white focus:outline-none focus:ring-2 focus:ring-[#CA3931]";
           btn.style.backgroundColor =
-            dest.id === DESTINATIONS[0].id ? "#B83B4B" : "#171717";
+            dest.id === DESTINATIONS[0].id ? "#CA3931" : "#191919";
           btn.innerHTML =
-            '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#F8F5EF" stroke="#F8F5EF" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+            '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
 
           btn.addEventListener("click", () => {
             setSelected(dest);
@@ -136,7 +133,7 @@ export function DestinationMapSection() {
   useEffect(() => {
     markerButtonsRef.current.forEach((btn, id) => {
       const isSelected = id === selected.id;
-      btn.style.backgroundColor = isSelected ? "#B83B4B" : "#171717";
+      btn.style.backgroundColor = isSelected ? "#CA3931" : "#191919";
       btn.style.transform = isSelected ? "scale(1.18)" : "scale(1)";
     });
   }, [selected]);
@@ -155,34 +152,33 @@ export function DestinationMapSection() {
     <section
       ref={sectionRef}
       aria-label="Shaadigraphs Wedding Destinations"
-      className="bg-[#F8F5EF] text-[#141311] py-20 sm:py-28 lg:py-32"
+      className="bg-[#FAFAFA] text-[#191919] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-black/10"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1380px]">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#8F7040]">
-            Select a Marker To Explore Our Footprint
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#CA3931] font-medium">
+            Select a Marker to Explore Our Footprint
           </p>
-          <h2 className="display-section mt-3 font-light">
+          <h2 className="display-section mt-2 font-light">
             Where Love Has Taken Us
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#5C574F]">
+          <p className="mt-2.5 text-sm sm:text-base text-[#737373]">
             From ancestral Mithila courtyards in Darbhanga and Rajnagar Palace
             to grand celebrations in Patna and across India.
           </p>
         </div>
 
         {/* Interactive Split Map Container */}
-        <div className="mt-12 border border-[#141311]/15 bg-white shadow-[0_24px_60px_rgba(11,11,11,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="mt-10 rounded-[20px] border border-black/12 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Map Canvas */}
-          <div className="lg:col-span-8 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[520px] bg-[#ECE8E0]">
+          <div className="lg:col-span-8 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[520px] bg-[#ECEAE4]">
             <div
               ref={mapContainerRef}
               className="absolute inset-0 w-full h-full"
             />
 
             {!mapReady && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#ECE8E0] overflow-hidden">
-                {/* Stylized Muted Editorial Cartography Backdrop */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#ECEAE4] overflow-hidden">
                 <svg
                   viewBox="0 0 800 520"
                   aria-hidden="true"
@@ -198,9 +194,9 @@ export function DestinationMapSection() {
                       <path
                         d="M 40 0 L 0 0 0 40"
                         fill="none"
-                        stroke="#C5A46D"
-                        strokeWidth="0.4"
-                        strokeOpacity="0.35"
+                        stroke="#B8B2A6"
+                        strokeWidth="0.45"
+                        strokeOpacity="0.45"
                       />
                     </pattern>
                   </defs>
@@ -210,23 +206,23 @@ export function DestinationMapSection() {
                     cy="260"
                     r="185"
                     fill="none"
-                    stroke="#8F7040"
+                    stroke="#CA3931"
                     strokeWidth="0.75"
                     strokeDasharray="4 6"
-                    strokeOpacity="0.4"
+                    strokeOpacity="0.35"
                   />
                   <path
                     d="M 180 280 Q 320 220 440 250 T 620 210"
                     fill="none"
-                    stroke="#8F7040"
-                    strokeWidth="1"
-                    strokeOpacity="0.35"
+                    stroke="#191919"
+                    strokeWidth="0.9"
+                    strokeOpacity="0.25"
                   />
                   <text
                     x="400"
                     y="475"
                     textAnchor="middle"
-                    fill="#5C574F"
+                    fill="#737373"
                     fontSize="11"
                     letterSpacing="4"
                   >
@@ -235,8 +231,8 @@ export function DestinationMapSection() {
                 </svg>
 
                 {!mapFailed && (
-                  <div className="relative z-10 px-5 py-2.5 rounded-full bg-[#F8F5EF]/90 border border-[#141311]/15 pointer-events-none">
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#5C574F]">
+                  <div className="relative z-10 px-5 py-2.5 rounded-full bg-white/95 border border-black/10 pointer-events-none">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#737373]">
                       Darbhanga • Rajnagar Palace • Mithila Haat • Patna
                     </p>
                   </div>
@@ -251,7 +247,7 @@ export function DestinationMapSection() {
                   type="button"
                   aria-label="Zoom in map"
                   onClick={() => mapInstanceRef.current?.zoomIn()}
-                  className="w-11 h-11 rounded-full bg-[#0B0B0B]/85 text-[#F8F5EF] hover:bg-[#C5A46D] hover:text-[#0B0B0B] flex items-center justify-center shadow transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-white/95 text-[#191919] hover:bg-[#CA3931] hover:text-white flex items-center justify-center shadow transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -259,7 +255,7 @@ export function DestinationMapSection() {
                   type="button"
                   aria-label="Zoom out map"
                   onClick={() => mapInstanceRef.current?.zoomOut()}
-                  className="w-11 h-11 rounded-full bg-[#0B0B0B]/85 text-[#F8F5EF] hover:bg-[#C5A46D] hover:text-[#0B0B0B] flex items-center justify-center shadow transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-white/95 text-[#191919] hover:bg-[#CA3931] hover:text-white flex items-center justify-center shadow transition-colors cursor-pointer"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -267,19 +263,18 @@ export function DestinationMapSection() {
             )}
           </div>
 
-          {/* Dark Editorial Destination List & Selected Preview */}
-          <div className="lg:col-span-4 bg-[#0B0B0B] text-[#F8F5EF] p-5 sm:p-7 flex flex-col justify-between gap-6">
+          {/* Destination List & Selected Preview */}
+          <div className="lg:col-span-4 bg-[#141414] text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-white/15">
-                <span className="text-[11px] uppercase tracking-[0.26em] text-[#C5A46D]">
+                <span className="text-[11px] uppercase tracking-[0.24em] text-[#CA3931] font-medium">
                   Verified Locations
                 </span>
-                <span className="text-[11px] text-[#A6A6A6]">
+                <span className="text-[11px] text-white/60">
                   {DESTINATIONS.length} Regions
                 </span>
               </div>
 
-              {/* Destination Selector List (also acts as accessible fallback) */}
               <div className="mt-3 flex flex-col divide-y divide-white/10">
                 {DESTINATIONS.map((dest) => {
                   const active = dest.id === selected.id;
@@ -288,11 +283,11 @@ export function DestinationMapSection() {
                       key={dest.id}
                       type="button"
                       onClick={() => selectDestination(dest)}
-                      className={`py-3 px-2.5 flex items-center gap-3 text-left transition-colors min-h-[54px] cursor-pointer ${
-                        active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
+                      className={`py-3 px-2.5 rounded-lg flex items-center gap-3 text-left transition-colors min-h-[54px] cursor-pointer ${
+                        active ? "bg-white/[0.08]" : "hover:bg-white/[0.04]"
                       }`}
                     >
-                      <div className="relative w-14 h-10 shrink-0 overflow-hidden bg-[#171717]">
+                      <div className="relative w-14 h-10 rounded-[8px] shrink-0 overflow-hidden bg-black">
                         <Image
                           src={dest.thumbnail}
                           alt={dest.couple}
@@ -303,20 +298,20 @@ export function DestinationMapSection() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p
-                          className={`text-xs font-semibold uppercase tracking-[0.16em] truncate ${
-                            active ? "text-[#C5A46D]" : "text-[#F8F5EF]"
+                          className={`text-xs font-semibold uppercase tracking-[0.14em] truncate ${
+                            active ? "text-[#CA3931]" : "text-white"
                           }`}
                         >
                           {dest.city}
                         </p>
-                        <p className="text-[11px] text-[#A6A6A6] truncate mt-0.5">
+                        <p className="text-[11px] text-white/65 truncate mt-0.5">
                           {dest.couple} • {dest.region}
                         </p>
                       </div>
                       <Heart
                         className={`w-3.5 h-3.5 shrink-0 ${
                           active
-                            ? "text-[#C5A46D] fill-[#C5A46D]"
+                            ? "text-[#CA3931] fill-[#CA3931]"
                             : "text-white/25"
                         }`}
                       />
@@ -326,23 +321,22 @@ export function DestinationMapSection() {
               </div>
             </div>
 
-            {/* Selected Story Preview Card */}
-            <div className="border border-white/15 bg-[#171717] p-4">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#C5A46D]">
+            <div className="rounded-[14px] border border-white/15 bg-[#1F1F1F] p-4">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#CA3931]">
                 <MapPin className="w-3 h-3" />
                 <span>
                   {selected.city}, {selected.region}
                 </span>
               </div>
-              <h3 className="font-editorial text-2xl text-[#F8F5EF] mt-1">
+              <h3 className="font-editorial text-2xl text-white mt-1">
                 {selected.couple}
               </h3>
-              <p className="mt-1.5 text-xs text-[#A6A6A6] leading-relaxed">
+              <p className="mt-1.5 text-xs text-white/70 leading-relaxed">
                 {selected.note}
               </p>
               <Link
                 href={`/stories/${selected.storySlug}`}
-                className="editorial-link mt-4 text-xs uppercase tracking-[0.2em] text-[#C5A46D] min-h-[44px]"
+                className="editorial-link mt-4 text-xs uppercase tracking-[0.18em] text-white hover:text-[#CA3931] min-h-[44px]"
               >
                 <span>View Wedding Story</span>
                 <ArrowRight className="w-3.5 h-3.5" />

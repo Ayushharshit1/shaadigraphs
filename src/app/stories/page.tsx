@@ -23,16 +23,16 @@ export default function StoriesPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Wedding Stories" }]}
       />
 
-      <section className="bg-[#0B0B0B] text-[#F8F5EF] py-16 sm:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14 space-y-16">
+      <section className="bg-[#FAFAFA] text-[#191919] py-14 sm:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-14">
           {STORIES.map((story, idx) => (
             <article
               key={story.slug}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-16 border-b border-white/10 last:border-b-0 last:pb-0"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-14 border-b border-black/10 last:border-b-0 last:pb-0"
             >
               <Link
                 href={`/stories/${story.slug}`}
-                className={`lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-[#171717] group ${
+                className={`lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-[#141414] group ${
                   idx % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
@@ -55,22 +55,22 @@ export default function StoriesPage() {
                   idx % 2 === 1 ? "lg:order-1" : ""
                 }`}
               >
-                <p className="text-[11px] uppercase tracking-[0.28em] text-[#C5A46D]">
+                <p className="text-[11px] uppercase tracking-[0.26em] text-[#CA3931] font-medium">
                   {story.location}
                   {story.dateLabel ? ` • ${story.dateLabel}` : ""}
                 </p>
-                <h2 className="font-editorial text-3xl sm:text-4xl text-[#F8F5EF] mt-2 font-light">
+                <h2 className="font-editorial text-3xl sm:text-4xl text-[#191919] mt-2 font-light">
                   {story.couple}
                 </h2>
-                <p className="font-editorial italic text-xl text-[#E8DFD2]/85 mt-1">
+                <p className="font-editorial italic text-xl text-[#404040] mt-1">
                   {story.headline}
                 </p>
-                <p className="mt-4 text-sm text-[#A6A6A6] leading-relaxed">
+                <p className="mt-4 text-sm text-[#737373] leading-relaxed">
                   {story.excerpt}
                 </p>
                 <Link
                   href={`/stories/${story.slug}`}
-                  className="editorial-link mt-7 text-xs uppercase tracking-[0.22em] text-[#C5A46D] min-h-[44px]"
+                  className="editorial-link mt-7 text-xs uppercase tracking-[0.2em] text-[#191919] hover:text-[#CA3931] font-medium min-h-[44px]"
                 >
                   <span>Open Wedding Story</span>
                   <ArrowRight className="w-3.5 h-3.5" />

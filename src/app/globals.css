@@ -2,6 +2,16 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 :root {
+  --studio-black: #000000;
+  --studio-panel: #101010;
+  --studio-paper: #fafafa;
+  --studio-search: #eaeaea;
+  --studio-ink: #191919;
+  --studio-muted: #737373;
+  --studio-red: #ca3931;
+  --studio-red-hover: #b22e27;
+
+  /* Brand editorial accents preserved across legacy sections & portal */
   --cinema-black: #0b0b0b;
   --charcoal-black: #171717;
   --warm-ivory: #f8f5ef;
@@ -9,8 +19,8 @@
   --soft-beige: #e8dfd2;
   --muted-grey: #a6a6a6;
   --pure-white: #ffffff;
-  --ink-dark: #141311;
-  --ink-muted: #5c574f;
+  --ink-dark: #191919;
+  --ink-muted: #737373;
 }
 
 @theme inline {
@@ -20,6 +30,8 @@
   --color-gold: var(--champagne-gold);
   --color-beige: var(--soft-beige);
   --color-muted: var(--muted-grey);
+  --color-studio-red: var(--studio-red);
+  --color-studio-paper: var(--studio-paper);
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: var(--font-alex-brush), cursive;
@@ -28,8 +40,8 @@
 
 @layer base {
   html {
-    background-color: var(--cinema-black);
-    color: var(--warm-ivory);
+    background-color: var(--studio-black);
+    color: var(--studio-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -37,21 +49,21 @@
   }
 
   body {
-    background-color: var(--cinema-black);
-    color: var(--warm-ivory);
+    background-color: var(--studio-black);
+    color: var(--studio-ink);
     overflow-x: clip;
     min-height: 100svh;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
   ::selection {
-    background-color: rgba(197, 164, 109, 0.35);
-    color: #ffffff;
+    background-color: rgba(202, 57, 49, 0.22);
+    color: #191919;
   }
 
   :focus-visible {
-    outline: 2px solid var(--champagne-gold);
-    outline-offset: 3px;
+    outline: 2px solid var(--studio-red);
+    outline-offset: 2px;
   }
 }
 
@@ -74,27 +86,27 @@
 /* Fluid editorial display scales */
 .display-hero {
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2.45rem, 6.2vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4.4vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
 }
 
 .display-section {
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2rem, 4.4vw, 3.85rem);
-  line-height: 1.05;
+  font-size: clamp(1.9rem, 3.8vw, 3.45rem);
+  line-height: 1.06;
   letter-spacing: -0.015em;
 }
 
 .display-sub {
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
-  line-height: 1.2;
+  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  line-height: 1.22;
 }
 
-/* Safe area padding helpers */
+/* Safe area helpers */
 .safe-top {
-  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
 }
 
 .safe-bottom {
@@ -134,7 +146,7 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.075) translate3d(-0.8%, -0.8%, 0);
+    transform: scale(1.065) translate3d(-0.6%, -0.6%, 0);
   }
 }
 
@@ -145,18 +157,18 @@
 /* MapLibre clean override */
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;
-  background: rgba(11, 11, 11, 0.65) !important;
-  color: rgba(248, 245, 239, 0.72) !important;
+  background: rgba(25, 25, 25, 0.78) !important;
+  color: rgba(250, 250, 250, 0.85) !important;
   border-radius: 9999px !important;
   padding: 2px 8px !important;
   margin: 8px !important;
 }
 
 .maplibregl-ctrl-attrib a {
-  color: var(--champagne-gold) !important;
+  color: #e8dfd2 !important;
 }
 
-/* Custom scrollbar (subtle luxury) */
+/* Hidden scrollbar across sidebar and carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -168,17 +180,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
-
   .animate-ken-burns {
     animation: none !important;
   }
-
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }

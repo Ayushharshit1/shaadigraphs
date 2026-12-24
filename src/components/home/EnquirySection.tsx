@@ -19,57 +19,59 @@ export function EnquirySection({
   return (
     <section
       id="enquire"
-      className="bg-[#0B0B0B] text-[#F8F5EF] py-20 sm:py-28 lg:py-32 border-t border-white/10"
+      className="bg-[#FAFAFA] text-[#191919] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-black/10"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1380px]">
         {/* Authentic Hindi Cultural Quote */}
-        <div className="max-w-3xl mx-auto text-center pb-14 border-b border-white/10">
-          <p className="font-devanagari text-lg sm:text-xl lg:text-2xl text-[#E8DFD2]/90 leading-relaxed">
+        <div className="max-w-3xl mx-auto text-center pb-12 border-b border-black/10">
+          <p className="font-devanagari text-lg sm:text-xl lg:text-2xl text-[#404040] leading-relaxed">
             {SITE_CONFIG.hindiPhilosophy}
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Heading + Live Calendar + Direct Contact */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.3em] text-[#C5A46D]">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#CA3931] font-medium">
                 Reserve Your Chapter
               </p>
-              <h2 className="display-section mt-3 font-light">
+              <h2 className="display-section mt-2 font-light">
                 Let&apos;s Tell Your Story
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#A6A6A6] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#737373] leading-relaxed">
                 {SITE_CONFIG.bookingPromise}
               </p>
             </div>
 
-            <AvailabilityCalendar
-              selectedDate={selectedDate}
-              onSelectDate={(iso, status) => {
-                setSelectedDate(iso);
-                setDateNote(`${iso} — ${status}`);
-              }}
-            />
+            <div className="rounded-[18px] overflow-hidden">
+              <AvailabilityCalendar
+                selectedDate={selectedDate}
+                onSelectDate={(iso, status) => {
+                  setSelectedDate(iso);
+                  setDateNote(`${iso} — ${status}`);
+                }}
+              />
+            </div>
 
             {dateNote && (
-              <p className="text-xs text-[#C5A46D] tracking-wide">
+              <p className="text-xs text-[#CA3931] font-medium tracking-wide">
                 Selected Calendar Date: <strong>{dateNote}</strong> (applied to
                 form)
               </p>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
               <a
                 href={SITE_CONFIG.contact.phoneHref}
-                className="p-4 border border-white/15 hover:border-[#C5A46D] bg-[#171717]/60 flex items-center gap-3 transition-colors"
+                className="p-4 rounded-[14px] border border-black/10 hover:border-[#CA3931] bg-white flex items-center gap-3 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#C5A46D] shrink-0" />
+                <Phone className="w-4 h-4 text-[#CA3931] shrink-0" />
                 <div>
-                  <span className="block text-[10px] uppercase tracking-[0.22em] text-[#A6A6A6]">
+                  <span className="block text-[10px] uppercase tracking-[0.2em] text-[#737373]">
                     Direct Dial
                   </span>
-                  <span className="text-sm text-[#F8F5EF]">
+                  <span className="text-sm font-medium text-[#191919]">
                     {SITE_CONFIG.contact.phoneDisplay}
                   </span>
                 </div>
@@ -81,14 +83,14 @@ export function EnquirySection({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 border border-white/15 hover:border-[#C5A46D] bg-[#171717]/60 flex items-center gap-3 transition-colors"
+                className="p-4 rounded-[14px] border border-black/10 hover:border-[#CA3931] bg-white flex items-center gap-3 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#C5A46D] shrink-0" />
+                <MessageCircle className="w-4 h-4 text-[#CA3931] shrink-0" />
                 <div>
-                  <span className="block text-[10px] uppercase tracking-[0.22em] text-[#A6A6A6]">
+                  <span className="block text-[10px] uppercase tracking-[0.2em] text-[#737373]">
                     WhatsApp Desk
                   </span>
-                  <span className="text-sm text-[#F8F5EF]">
+                  <span className="text-sm font-medium text-[#191919]">
                     Instant Estimate
                   </span>
                 </div>
@@ -97,7 +99,7 @@ export function EnquirySection({
           </div>
 
           {/* Right Column: Validated Booking Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 rounded-[18px] overflow-hidden">
             <EnquiryForm
               selectedDateFromCalendar={selectedDate}
               preselectedCollection={preselectedCollection}

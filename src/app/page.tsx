@@ -1,8 +1,8 @@
-import { HeroSection } from "@/components/home/HeroSection";
-import { AboutPreviewSection } from "@/components/home/AboutPreviewSection";
+import { FilmHeroShowcase } from "@/components/home/FilmHeroShowcase";
 import { FeaturedFilmsSection } from "@/components/home/FeaturedFilmsSection";
 import { DestinationMapSection } from "@/components/home/DestinationMapSection";
 import { PhotographyPreviewSection } from "@/components/home/PhotographyPreviewSection";
+import { AboutPreviewSection } from "@/components/home/AboutPreviewSection";
 import { ServicesPreviewSection } from "@/components/home/ServicesPreviewSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { SocialConnectSection } from "@/components/home/SocialConnectSection";
@@ -35,11 +35,11 @@ export default function HomePage() {
           __html: JSON.stringify(localBusinessSchema),
         }}
       />
-      <HeroSection />
-      <AboutPreviewSection />
+      <FilmHeroShowcase />
       <FeaturedFilmsSection initialCount={6} showAllLink />
       <DestinationMapSection />
       <PhotographyPreviewSection initialLimit={9} showExploreButton />
+      <AboutPreviewSection />
       <TestimonialsSection />
       <ServicesPreviewSection />
       <SocialConnectSection />

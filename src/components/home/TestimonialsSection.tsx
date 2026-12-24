@@ -25,11 +25,11 @@ export function TestimonialsSection({
   return (
     <section
       aria-label="Words From Our Couples"
-      className="bg-[#F8F5EF] text-[#141311] py-20 sm:py-28 lg:py-32"
+      className="bg-[#FAFAFA] text-[#191919] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-black/10"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1380px]">
         <div
-          className="border border-[#141311]/12 bg-[#EFEAE0] px-5 sm:px-10 lg:px-16 py-12 sm:py-16"
+          className="rounded-[20px] border border-black/10 bg-[#F2EFEA] px-5 sm:px-10 lg:px-14 py-12 sm:py-16"
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
           }}
@@ -42,10 +42,10 @@ export function TestimonialsSection({
           }}
         >
           <div className="text-center">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#8F7040]">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[#CA3931] font-medium">
               Verified Couple Reflections
             </p>
-            <h2 className="display-section mt-2.5 font-light text-[#141311]">
+            <h2 className="display-section mt-2 font-light text-[#191919]">
               Words From Our Couples
             </h2>
           </div>
@@ -57,7 +57,7 @@ export function TestimonialsSection({
                 type="button"
                 onClick={prev}
                 aria-label="Previous couple testimonial"
-                className="w-11 h-11 rounded-full border border-[#141311]/20 hover:border-[#141311] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full border border-black/20 hover:border-[#191919] hover:bg-[#191919] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -65,15 +65,15 @@ export function TestimonialsSection({
 
             {/* Quote Copy */}
             <div className="lg:col-span-5 text-center lg:text-left">
-              <blockquote className="font-editorial text-2xl sm:text-3xl text-[#141311] leading-snug">
+              <blockquote className="font-editorial text-2xl sm:text-3xl text-[#191919] leading-snug">
                 &ldquo;{current.quote}&rdquo;
               </blockquote>
 
-              <div className="mt-7 pt-5 border-t border-[#141311]/15">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#141311]">
+              <div className="mt-7 pt-5 border-t border-black/15">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#191919]">
                   — {current.couple}
                 </p>
-                <p className="text-xs text-[#5C574F] mt-1">
+                <p className="text-xs text-[#737373] mt-1">
                   {current.location} • {current.ceremonyType}
                 </p>
               </div>
@@ -82,14 +82,14 @@ export function TestimonialsSection({
             {/* Couple / Bridal Portrait */}
             <div className="lg:col-span-5">
               {current.portrait && (
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#171717]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#141414]">
                   <Image
                     src={current.portrait}
                     alt={`${current.couple} wedding moment`}
                     fill
                     loading={eagerPortrait ? "eager" : "lazy"}
                     fetchPriority={eagerPortrait ? "high" : undefined}
-                    sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 90vw"
+                    sizes="(min-width: 1024px) calc((100vw - 260px) * 0.4), 90vw"
                     style={{
                       objectPosition: current.portraitPosition || "50% 25%",
                     }}
@@ -105,7 +105,7 @@ export function TestimonialsSection({
                 type="button"
                 onClick={next}
                 aria-label="Next couple testimonial"
-                className="w-11 h-11 rounded-full border border-[#141311]/20 hover:border-[#141311] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full border border-black/20 hover:border-[#191919] hover:bg-[#191919] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -118,7 +118,7 @@ export function TestimonialsSection({
               type="button"
               onClick={prev}
               aria-label="Previous couple testimonial"
-              className="lg:hidden w-11 h-11 rounded-full border border-[#141311]/20 flex items-center justify-center cursor-pointer"
+              className="lg:hidden w-11 h-11 rounded-full border border-black/20 flex items-center justify-center cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -135,8 +135,8 @@ export function TestimonialsSection({
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
                       idx === index
-                        ? "w-8 bg-[#141311]"
-                        : "w-2 bg-[#141311]/25 hover:bg-[#141311]/50"
+                        ? "w-8 bg-[#CA3931]"
+                        : "w-2 bg-black/25 hover:bg-black/50"
                     }`}
                   />
                 </button>
@@ -147,7 +147,7 @@ export function TestimonialsSection({
               type="button"
               onClick={next}
               aria-label="Next couple testimonial"
-              className="lg:hidden w-11 h-11 rounded-full border border-[#141311]/20 flex items-center justify-center cursor-pointer"
+              className="lg:hidden w-11 h-11 rounded-full border border-black/20 flex items-center justify-center cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -158,14 +158,14 @@ export function TestimonialsSection({
               href={SITE_CONFIG.contact.googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-link uppercase tracking-[0.2em] text-[#5C574F] hover:text-[#141311] min-h-[44px]"
+              className="editorial-link uppercase tracking-[0.18em] text-[#737373] hover:text-[#191919] min-h-[44px]"
             >
               <span>Share a Review on Google</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <Link
               href="/testimonials"
-              className="editorial-link uppercase tracking-[0.2em] text-[#141311] font-semibold min-h-[44px]"
+              className="editorial-link uppercase tracking-[0.18em] text-[#191919] hover:text-[#CA3931] font-semibold min-h-[44px]"
             >
               <span>All Couple Stories</span>
               <ArrowRight className="w-3.5 h-3.5" />

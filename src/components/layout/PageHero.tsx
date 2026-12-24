@@ -25,14 +25,14 @@ export function PageHero({
 
   return (
     <section
-      className={`pt-28 sm:pt-36 pb-12 sm:pb-16 border-b ${
+      className={`pt-8 sm:pt-12 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-10 border-b ${
         isIvory
-          ? "bg-[#F8F5EF] text-[#141311] border-[#141311]/12"
-          : "bg-[#0B0B0B] text-[#F8F5EF] border-white/10"
+          ? "bg-[#F4F1EB] text-[#191919] border-black/10"
+          : "bg-[#FAFAFA] text-[#191919] border-black/10"
       }`}
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        <nav aria-label="Breadcrumb" className="mb-6">
+      <div className="mx-auto max-w-[1380px]">
+        <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.2em]">
             {breadcrumbs.map((crumb, idx) => {
               const isLast = idx === breadcrumbs.length - 1;
@@ -41,25 +41,17 @@ export function PageHero({
                   {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
-                      className={`transition-colors ${
-                        isIvory
-                          ? "text-[#5C574F] hover:text-[#141311]"
-                          : "text-[#A6A6A6] hover:text-[#C5A46D]"
-                      }`}
+                      className="text-[#737373] hover:text-[#191919] transition-colors"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span
-                      className={
-                        isIvory ? "text-[#8F7040]" : "text-[#C5A46D]"
-                      }
-                    >
+                    <span className="text-[#CA3931] font-medium">
                       {crumb.label}
                     </span>
                   )}
                   {!isLast && (
-                    <ChevronRight className="w-3 h-3 opacity-50" />
+                    <ChevronRight className="w-3 h-3 opacity-45" />
                   )}
                 </li>
               );
@@ -67,20 +59,14 @@ export function PageHero({
           </ol>
         </nav>
 
-        <p
-          className={`text-[11px] uppercase tracking-[0.32em] ${
-            isIvory ? "text-[#8F7040]" : "text-[#C5A46D]"
-          }`}
-        >
+        <p className="text-[11px] uppercase tracking-[0.28em] text-[#CA3931] font-medium">
           {eyebrow}
         </p>
-        <h1 className="display-section mt-3 font-light max-w-4xl">{title}</h1>
+        <h1 className="display-section mt-2 font-light max-w-4xl text-[#191919]">
+          {title}
+        </h1>
         {description && (
-          <p
-            className={`mt-4 text-sm sm:text-base max-w-2xl leading-relaxed ${
-              isIvory ? "text-[#5C574F]" : "text-[#A6A6A6]"
-            }`}
-          >
+          <p className="mt-3 text-sm sm:text-base max-w-2xl leading-relaxed text-[#737373]">
             {description}
           </p>
         )}

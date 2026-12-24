@@ -59,7 +59,7 @@ async function FilmDetailContent({
   };
 
   return (
-    <div className="bg-[#0B0B0B] text-[#F8F5EF] pt-28 sm:pt-36 pb-20">
+    <div className="bg-[#FAFAFA] text-[#191919] pt-8 sm:pt-12 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObjectSchema) }}
@@ -68,19 +68,19 @@ async function FilmDetailContent({
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
         <Link
           href="/films"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#C5A46D] hover:text-[#F8F5EF] transition-colors min-h-[44px]"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#CA3931] hover:text-[#191919] transition-colors min-h-[44px]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Wedding Films</span>
         </Link>
 
         <div className="mt-6">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#C5A46D]">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#CA3931] font-medium">
             {film.category} • {film.location}
             {film.dateLabel ? ` • ${film.dateLabel}` : ""}
           </p>
-          <h1 className="display-section mt-2 font-light">{film.title}</h1>
-          <p className="mt-4 text-sm sm:text-base text-[#A6A6A6] max-w-2xl leading-relaxed">
+          <h1 className="display-section mt-2 font-light text-[#191919]">{film.title}</h1>
+          <p className="mt-4 text-sm sm:text-base text-[#737373] max-w-2xl leading-relaxed">
             {film.synopsis}
           </p>
         </div>
@@ -91,12 +91,12 @@ async function FilmDetailContent({
         </div>
 
         {/* Story & Booking Actions */}
-        <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-10 pt-8 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-3">
             {film.storySlug && (
               <Link
                 href={`/stories/${film.storySlug}`}
-                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-[#C5A46D]/60 text-xs uppercase tracking-[0.2em] text-[#C5A46D] hover:bg-[#C5A46D] hover:text-[#0B0B0B] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-black/20 text-xs uppercase tracking-[0.18em] text-[#191919] hover:border-[#CA3931] hover:text-[#CA3931] transition-colors"
               >
                 <span>Read Wedding Story</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -104,7 +104,7 @@ async function FilmDetailContent({
             )}
             <Link
               href="/enquire"
-              className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#F8F5EF] hover:bg-[#C5A46D] text-[#0B0B0B] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#CA3931] hover:bg-[#B22E27] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
             >
               <span>Book Your Wedding Film</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -115,15 +115,15 @@ async function FilmDetailContent({
             href={`https://www.youtube.com/watch?v=${film.youtubeId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs uppercase tracking-[0.2em] text-[#A6A6A6] hover:text-[#C5A46D] min-h-[44px] inline-flex items-center"
+            className="text-xs uppercase tracking-[0.18em] text-[#737373] hover:text-[#CA3931] min-h-[44px] inline-flex items-center"
           >
             Watch on YouTube &rarr;
           </a>
         </div>
 
         {/* More Films */}
-        <div className="mt-20 pt-14 border-t border-white/10">
-          <h2 className="font-editorial text-3xl text-[#F8F5EF]">
+        <div className="mt-16 pt-12 border-t border-black/10">
+          <h2 className="font-editorial text-3xl text-[#191919]">
             More Films From Our Archive
           </h2>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -131,9 +131,9 @@ async function FilmDetailContent({
               <Link
                 key={item.slug}
                 href={`/films/${item.slug}`}
-                className="group border border-white/10 bg-[#171717]/50 hover:border-[#C5A46D]/50 transition-colors overflow-hidden"
+                className="group rounded-[16px] border border-black/10 bg-white hover:border-[#CA3931]/50 transition-colors overflow-hidden"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#141414]">
                   <Image
                     src={item.thumbnail}
                     alt={item.title}
@@ -143,10 +143,10 @@ async function FilmDetailContent({
                   />
                 </div>
                 <div className="p-5">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#C5A46D]">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#CA3931] font-medium">
                     {item.location}
                   </p>
-                  <h3 className="font-editorial text-xl text-[#F8F5EF] mt-1">
+                  <h3 className="font-editorial text-xl text-[#191919] mt-1">
                     {item.title}
                   </h3>
                 </div>
@@ -167,7 +167,7 @@ export default function FilmDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100svh] bg-[#0B0B0B] text-[#A6A6A6] pt-36 pb-24 flex items-center justify-center text-sm">
+        <div className="min-h-[100svh] bg-[#FAFAFA] text-[#737373] py-24 flex items-center justify-center text-sm">
           Loading wedding film…
         </div>
       }

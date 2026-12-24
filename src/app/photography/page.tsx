@@ -31,16 +31,16 @@ export default function PhotographyPage() {
       />
 
       {/* Category Sub-page Quick Links */}
-      <div className="bg-[#0B0B0B] border-b border-white/10">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14 py-4 flex items-center gap-3 overflow-x-auto no-scrollbar">
-          <span className="text-[10px] uppercase tracking-[0.26em] text-[#A6A6A6] shrink-0">
+      <div className="bg-[#FAFAFA] border-b border-black/10">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 py-4 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+          <span className="text-[10px] uppercase tracking-[0.24em] text-[#737373] shrink-0">
             Dedicated Galleries:
           </span>
           {PHOTO_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
               href={`/photography/${cat.slug}`}
-              className="shrink-0 text-xs uppercase tracking-[0.18em] text-[#C5A46D] hover:text-[#F8F5EF] px-3 py-1.5 border border-white/10 rounded-full transition-colors"
+              className="shrink-0 text-xs font-medium text-[#191919] hover:bg-[#CA3931] hover:text-white px-4 py-2 bg-[#EAEAEA] rounded-full transition-colors"
             >
               {cat.label}
             </Link>

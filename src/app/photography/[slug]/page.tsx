@@ -57,11 +57,11 @@ async function PhotographyCategoryContent({
         ]}
       />
 
-      <section className="bg-[#0B0B0B] text-[#F8F5EF] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+      <section className="bg-[#FAFAFA] text-[#191919] py-12 sm:py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
           <Link
             href="/photography"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C5A46D] hover:text-[#F8F5EF] mb-8 min-h-[44px]"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#CA3931] hover:text-[#191919] mb-8 min-h-[44px]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All Photography Categories</span>
@@ -83,7 +83,7 @@ export default function PhotographyCategoryPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100svh] bg-[#0B0B0B] text-[#A6A6A6] pt-36 pb-24 flex items-center justify-center text-sm">
+        <div className="min-h-[100svh] bg-[#FAFAFA] text-[#737373] py-24 flex items-center justify-center text-sm">
           Loading photography collection…
         </div>
       }
